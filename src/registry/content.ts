@@ -200,4 +200,13 @@ export const siteContent = {
     error: 'Please enter a valid email address.',
     disabled: 'Disabled input',
   },
+  checkbox: {
+    name: 'Checkbox',
+    title: 'Checkbox Component',
+    description: 'A control allowing users to select one or more items from a set.',
+    label: 'Accept terms and conditions',
+    checked: 'Checked option',
+    indeterminate: 'Indeterminate option',
+    disabled: 'Disabled option',
+  },
 } as const
