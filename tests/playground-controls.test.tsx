@@ -138,4 +138,26 @@ describe('PlaygroundControls', () => {
     fireEvent.click(fullWidthSwitch)
     expect(handleChange).toHaveBeenCalledWith('fullWidth', true)
   })
+
+  it('navigates segmented controls using arrow keys with roving tabindex', () => {
+    const handleChange = vi.fn()
+    render(
+      <PlaygroundControls
+        entry={buttonEntry}
+        values={{ ...defaultValues, variant: 'primary' }}
+        onChange={handleChange}
+      />,
+    )
+
+    const primaryRadio = screen.getByRole('radio', { name: siteContent.playground.variants.primary })
+    const secondaryRadio = screen.getByRole('radio', { name: siteContent.playground.variants.secondary })
+
+    expect(primaryRadio).toHaveAttribute('tabIndex', '0')
+    expect(secondaryRadio).toHaveAttribute('tabIndex', '-1')
+
+    primaryRadio.focus()
+    fireEvent.keyDown(primaryRadio, { key: 'ArrowRight' })
+
+    expect(handleChange).toHaveBeenCalledWith('variant', 'secondary')
+  })
 })
