@@ -209,4 +209,16 @@ export const siteContent = {
     indeterminate: 'Indeterminate option',
     disabled: 'Disabled option',
   },
+  radioGroup: {
+    name: 'Radio group',
+    title: 'Radio Group Component',
+    description: 'A set of checkable buttons where only one can be checked at a time.',
+    legend: 'Notification preferences',
+    options: {
+      all: 'All notifications',
+      mentions: 'Mentions only',
+      none: 'Nothing',
+    },
+    disabledOption: 'Disabled option',
+  },
 } as const
