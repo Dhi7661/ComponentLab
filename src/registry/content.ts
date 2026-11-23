@@ -221,4 +221,20 @@ export const siteContent = {
     },
     disabledOption: 'Disabled option',
   },
+  select: {
+    name: 'Select',
+    title: 'Select Component',
+    description: 'Displays a list of options for the user to pick from, triggered by a button.',
+    label: 'Choose a framework',
+    placeholder: 'Select an option...',
+    helper: 'Choose your preferred library or framework.',
+    error: 'Please choose an option to proceed.',
+    options: {
+      react: 'React',
+      vue: 'Vue',
+      svelte: 'Svelte',
+      angular: 'Angular',
+    },
+    disabledOption: 'Disabled option',
+  },
 } as const
