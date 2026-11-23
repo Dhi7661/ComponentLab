@@ -190,4 +190,14 @@ export const siteContent = {
     withLeftIcon: 'With Left Icon',
     withRightIcon: 'With Right Icon',
   },
+  input: {
+    name: 'Input',
+    title: 'Input Component',
+    description: 'A text field allowing users to enter and edit text.',
+    label: 'Email address',
+    placeholder: 'you@example.com',
+    helper: 'We will never share your email address.',
+    error: 'Please enter a valid email address.',
+    disabled: 'Disabled input',
+  },
 } as const
