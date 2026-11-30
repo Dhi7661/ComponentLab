@@ -256,4 +256,13 @@ export const siteContent = {
     description: 'Circular user profile image with automatic initials fallback.',
     sampleName: 'Ada Lovelace',
   },
+  card: {
+    name: 'Card',
+    title: 'Card Component',
+    description: 'Structured surface container with optional header, body, and footer slots.',
+    sampleTitle: 'Project Overview',
+    sampleDescription: 'Track active components and accessibility checks.',
+    sampleBody: 'All design tokens and keyboard interactions are verified.',
+    sampleAction: 'View details',
+  },
 } as const
