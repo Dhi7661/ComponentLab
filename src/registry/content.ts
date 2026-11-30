@@ -265,4 +265,15 @@ export const siteContent = {
     sampleBody: 'All design tokens and keyboard interactions are verified.',
     sampleAction: 'View details',
   },
+  table: {
+    name: 'Table',
+    title: 'Table Component',
+    description: 'Accessible data table with sortable columns and empty state support.',
+    empty: 'No data available.',
+    columns: {
+      name: 'Name',
+      role: 'Role',
+      status: 'Status',
+    },
+  },
 } as const
