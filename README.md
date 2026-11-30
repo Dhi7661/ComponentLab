@@ -1,58 +1,69 @@
 # ComponentLab
 
-A reusable React and TypeScript UI component library with an interactive docs site. Browse components, change their props in a live playground, preview light and dark themes, and copy React and TypeScript code.
+A reusable, WCAG 2.2 AA accessible React and TypeScript UI component library with an interactive showcase site and Storybook documentation. Browse all 14 components, customize props in a live playground, preview light and dark modes at Mobile/Tablet/Desktop widths, and copy ready-to-use TypeScript code.
 
-- Live showcase: [add link after deploy]
-- Storybook: [add link after deploy]
+- **Live showcase**: https://dhi7661.github.io/ComponentLab/
+- **Storybook**: https://dhi7661.github.io/ComponentLab/storybook/
 
-## Components
+## Components (14)
 
-Buttons, form elements, dialogs, data display, and feedback components. See the showcase for the full list.
+- **Buttons**: `Button`
+- **Form elements**: `Input`, `Checkbox`, `RadioGroup`, `Select`
+- **Data display**: `Badge`, `Avatar`, `Card`, `Table`
+- **Overlays**: `Dialog`, `ConfirmDialog` (plus `useFocusTrap` hook)
+- **Feedback**: `Alert`, `ToastProvider` + `useToast`, `Tooltip`
 
 ## Getting started
 
-Open the Compoent Lab folder in a terminal, then run:
-
 ```bash
+git clone https://github.com/Dhi7661/ComponentLab.git
+cd ComponentLab
 npm install
 ```
 
 ## Scripts
 
 ```bash
-npm run dev         # start the showcase site
-npm run test        # run unit and accessibility tests
-npm run lint        # lint and type check
-npm run build       # build the library and the site
-npm run storybook   # start Storybook
+npm run dev             # start the showcase site
+npm run test            # run unit, keyboard, and vitest-axe accessibility tests
+npm run lint            # lint and type check
+npm run build           # build the showcase and TypeScript output
+npm run storybook       # start Storybook on port 6006
+npm run build-storybook # build static Storybook
 ```
 
 ## Usage
 
-Inside the project, import components from src/components. For example, in src/App.tsx:
+Import components from `src/index.ts` or their category modules:
 
 ```tsx
-import { Button } from './components/buttons/button'
+import { Button, Input, Dialog, ToastProvider, useToast } from './index'
 
 export function Example() {
-  return <Button variant="primary">Save</Button>
+  return (
+    <ToastProvider>
+      <Input label="Email address" placeholder="you@example.com" />
+      <Button variant="primary">Save</Button>
+    </ToastProvider>
+  )
 }
 ```
 
-Once the library is published to npm, install it and import from the package name instead.
-
 ## Project structure
 
-See the folder map in CONVENTIONS.md.
+See the folder map and coding conventions in [CONVENTIONS.md](./CONVENTIONS.md).
 
 ## Accessibility
 
-Components follow WCAG 2.2 AA. Every component is checked with vitest-axe and keyboard tests.
+Components target **WCAG 2.2 AA**:
+- Verified with `vitest-axe` across all 14 components (`tests/a11y.test.tsx`).
+- Verified with keyboard-only integration tests (`tests/keyboard.test.tsx`, `tests/forms.test.tsx`).
+- Respects `prefers-reduced-motion` and uses `:focus-visible` focus rings on all interactive controls.
 
 ## Contributing
 
-See CONTRIBUTING.md and CONVENTIONS.md.
+See [CONTRIBUTING.md](./CONTRIBUTING.md) and [CONVENTIONS.md](./CONVENTIONS.md).
 
 ## License
 
-MIT. See LICENSE.
+MIT. See [LICENSE](./LICENSE).
