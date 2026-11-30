@@ -22,4 +22,12 @@ if (typeof window !== 'undefined' && window.HTMLElement) {
   window.HTMLElement.prototype.hasPointerCapture = () => false
   window.HTMLElement.prototype.setPointerCapture = () => {}
   window.HTMLElement.prototype.releasePointerCapture = () => {}
+
+  if (!window.ResizeObserver) {
+    window.ResizeObserver = class ResizeObserver {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    }
+  }
 }

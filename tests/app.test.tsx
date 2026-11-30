@@ -54,10 +54,10 @@ describe('App Layout and Router', () => {
     ).toBeInTheDocument()
   })
 
-  it('renders component placeholder on /components/:name for unregistered components', () => {
+  it('renders component page with playground for newly registered feedback components', () => {
     renderWithRouter('/components/alert')
     expect(screen.getByRole('heading', { level: 1, name: 'Alert' })).toBeInTheDocument()
-    expect(screen.getByText(siteContent.componentPage.phaseNotice)).toBeInTheDocument()
+    expect(screen.getByRole('tab', { name: siteContent.componentPage.tabs.code })).toBeInTheDocument()
   })
 
   it('renders component page with playground for registered components', () => {
