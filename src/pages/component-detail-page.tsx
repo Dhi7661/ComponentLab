@@ -8,6 +8,10 @@ import { PlaygroundControls } from '../components/playground/playground-controls
 import { CodeSnippet } from '../components/playground/code-snippet'
 import { PropsTable } from '../components/playground/props-table'
 import { Button } from '../components/buttons/button'
+import { Input } from '../components/forms/input'
+import { Checkbox } from '../components/forms/checkbox'
+import { RadioGroup } from '../components/forms/radio-group'
+import { Select } from '../components/forms/select'
 import type { ButtonVariant, Size } from '../types'
 
 const knownComponents: Record<string, { name: string; category: string; categoryKey: string }> = {
@@ -134,6 +138,68 @@ function renderPreviewComponent(entry: ComponentRegistryEntry, values: Record<st
     )
   }
 
+  if (entry.id === 'input') {
+    return (
+      <div className="w-full max-w-sm">
+        <Input
+          label={typeof values.label === 'string' ? values.label : undefined}
+          placeholder={typeof values.placeholder === 'string' ? values.placeholder : undefined}
+          helperText={typeof values.helperText === 'string' && values.helperText ? values.helperText : undefined}
+          errorMessage={typeof values.errorMessage === 'string' && values.errorMessage ? values.errorMessage : undefined}
+          disabled={Boolean(values.disabled)}
+        />
+      </div>
+    )
+  }
+
+  if (entry.id === 'checkbox') {
+    return (
+      <Checkbox
+        label={typeof values.label === 'string' ? values.label : siteContent.checkbox.label}
+        checked={Boolean(values.checked)}
+        indeterminate={Boolean(values.indeterminate)}
+        disabled={Boolean(values.disabled)}
+        onChange={() => {}}
+      />
+    )
+  }
+
+  if (entry.id === 'radio-group') {
+    return (
+      <RadioGroup
+        label={typeof values.label === 'string' ? values.label : siteContent.radioGroup.legend}
+        orientation={values.orientation === 'horizontal' ? 'horizontal' : 'vertical'}
+        disabled={Boolean(values.disabled)}
+        defaultValue="all"
+        options={[
+          { value: 'all', label: siteContent.radioGroup.options.all },
+          { value: 'mentions', label: siteContent.radioGroup.options.mentions },
+          { value: 'none', label: siteContent.radioGroup.options.none },
+        ]}
+      />
+    )
+  }
+
+  if (entry.id === 'select') {
+    return (
+      <div className="w-full max-w-sm">
+        <Select
+          label={typeof values.label === 'string' ? values.label : undefined}
+          placeholder={typeof values.placeholder === 'string' ? values.placeholder : siteContent.select.placeholder}
+          helperText={typeof values.helperText === 'string' && values.helperText ? values.helperText : undefined}
+          errorMessage={typeof values.errorMessage === 'string' && values.errorMessage ? values.errorMessage : undefined}
+          disabled={Boolean(values.disabled)}
+          options={[
+            { value: 'react', label: siteContent.select.options.react },
+            { value: 'vue', label: siteContent.select.options.vue },
+            { value: 'svelte', label: siteContent.select.options.svelte },
+            { value: 'angular', label: siteContent.select.options.angular },
+          ]}
+        />
+      </div>
+    )
+  }
+
   return null
 }
 
@@ -153,7 +219,11 @@ function ComponentDetailContent({
   const componentDisplayName = fallback?.name || entry.name
   const categoryDisplayName = fallback?.category || entry.category
   const categoryKey = fallback?.categoryKey || entry.category
-  const importStatement = `import { ${componentDisplayName} } from '${entry.importPath}'`
+  const importSymbol = entry.id
+    .split('-')
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join('')
+  const importStatement = `import { ${importSymbol} } from '${entry.importPath}'`
 
   const handleReset = () => {
     setControlValues(entry.defaultProps ? { ...entry.defaultProps } : {})

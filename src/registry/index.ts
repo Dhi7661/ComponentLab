@@ -1,12 +1,24 @@
 import type { ComponentRegistry, ComponentRegistryEntry, ComponentCategory } from './schema'
 import { buttonEntry } from './button'
+import { inputEntry } from './input'
+import { checkboxEntry } from './checkbox'
+import { radioGroupEntry } from './radio-group'
+import { selectEntry } from './select'
 
 export * from './schema'
 export * from './content'
 export * from './button'
+export * from './input'
+export * from './checkbox'
+export * from './radio-group'
+export * from './select'
 
 export const registry: ComponentRegistry = {
   [buttonEntry.id]: buttonEntry,
+  [inputEntry.id]: inputEntry,
+  [checkboxEntry.id]: checkboxEntry,
+  [radioGroupEntry.id]: radioGroupEntry,
+  [selectEntry.id]: selectEntry,
 }
 
 export function registerComponent(entry: ComponentRegistryEntry): void {

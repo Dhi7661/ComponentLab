@@ -8,43 +8,40 @@ export interface CodeSnippetProps {
   fileName?: string
 }
 
+function toPascalCase(id: string): string {
+  return id
+    .split('-')
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join('')
+}
+
 function generateSnippetCode(
   entry: ComponentRegistryEntry,
   values: Record<string, unknown>,
 ): string {
-  const componentName = entry.id.charAt(0).toUpperCase() + entry.id.slice(1)
+  const componentName = toPascalCase(entry.id)
   const importPath = entry.importPath
 
   const propLines: string[] = []
 
-  // Variant
-  if (values.variant && typeof values.variant === 'string') {
-    propLines.push(`  variant="${values.variant}"`)
-  }
+  for (const propDoc of entry.props) {
+    if (!propDoc.control || propDoc.name === 'children') continue
+    const val = values[propDoc.name]
+    if (val === undefined || val === '' || val === false) continue
 
-  // Size
-  if (values.size && typeof values.size === 'string') {
-    propLines.push(`  size="${values.size}"`)
-  }
+    if (propDoc.name === 'leftIcon') {
+      if (val !== 'none') {
+        const iconName = toPascalCase(String(val))
+        propLines.push(`  leftIcon={<${iconName}Icon />}`)
+      }
+      continue
+    }
 
-  // Booleans
-  if (values.disabled) {
-    propLines.push('  disabled')
-  }
-  if (values.loading) {
-    propLines.push('  loading')
-  }
-  if (values.fullWidth) {
-    propLines.push('  fullWidth')
-  }
-
-  // LeftIcon
-  if (values.leftIcon && values.leftIcon !== 'none') {
-    const iconName = String(values.leftIcon)
-      .split('-')
-      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-      .join('')
-    propLines.push(`  leftIcon={<${iconName}Icon />}`)
+    if (typeof val === 'boolean' && val) {
+      propLines.push(`  ${propDoc.name}`)
+    } else if (typeof val === 'string') {
+      propLines.push(`  ${propDoc.name}="${val}"`)
+    }
   }
 
   const label = typeof values.children === 'string' ? values.children : ''
@@ -76,7 +73,7 @@ export function CodeSnippet({ entry, values, fileName }: CodeSnippetProps) {
     fileName ||
     (entry.id === 'button'
       ? siteContent.playground.codeSnippet.defaultFileName
-      : `${entry.id.charAt(0).toUpperCase() + entry.id.slice(1)}Example.tsx`)
+      : `${toPascalCase(entry.id)}Example.tsx`)
 
   const handleCopy = () => {
     if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
