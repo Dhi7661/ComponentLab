@@ -80,6 +80,43 @@ export function PlaygroundControls({
     }
   }
 
+  const handleSegmentedKeyDown = (
+    e: React.KeyboardEvent<HTMLButtonElement>,
+    propName: string,
+    options: readonly string[],
+    currentOption: string,
+  ) => {
+    if (
+      e.key !== 'ArrowDown' &&
+      e.key !== 'ArrowRight' &&
+      e.key !== 'ArrowUp' &&
+      e.key !== 'ArrowLeft'
+    ) {
+      return
+    }
+
+    e.preventDefault()
+
+    const currentIndex = options.indexOf(currentOption)
+    let nextIndex = 0
+
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+      nextIndex = currentIndex === -1 || currentIndex === options.length - 1 ? 0 : currentIndex + 1
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+      nextIndex = currentIndex === -1 || currentIndex === 0 ? options.length - 1 : currentIndex - 1
+    }
+
+    const nextOption = options[nextIndex]
+    onChange(propName, nextOption)
+
+    const currentTarget = e.currentTarget
+    const parent = currentTarget.parentElement
+    if (parent) {
+      const buttons = parent.querySelectorAll<HTMLButtonElement>('button[role="radio"]')
+      buttons[nextIndex]?.focus()
+    }
+  }
+
   const renderControl = (prop: ComponentPropDoc) => {
     const value = values[prop.name] ?? entry.defaultProps?.[prop.name]
     const control = prop.control
@@ -93,15 +130,18 @@ export function PlaygroundControls({
           aria-label={getPropLabel(prop.name)}
           className="grid grid-cols-2 sm:grid-cols-3 gap-1 bg-muted p-1 rounded-md border border-border"
         >
-          {control.options.map((option) => {
+          {control.options.map((option, idx) => {
             const isSelected = value === option
+            const isTabbable = isSelected || (!value && idx === 0)
             return (
               <button
                 key={option}
                 type="button"
                 role="radio"
+                tabIndex={isTabbable ? 0 : -1}
                 aria-checked={isSelected}
                 onClick={() => onChange(prop.name, option)}
+                onKeyDown={(e) => handleSegmentedKeyDown(e, prop.name, control.options, option)}
                 className={`px-2 py-1 text-xs font-medium rounded transition-colors text-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ${
                   isSelected
                     ? 'bg-surface text-text shadow-sm border border-border'
@@ -123,15 +163,18 @@ export function PlaygroundControls({
           aria-label={getPropLabel(prop.name)}
           className="flex flex-col gap-1 bg-muted p-1 rounded-md border border-border"
         >
-          {control.options.map((option) => {
+          {control.options.map((option, idx) => {
             const isSelected = value === option
+            const isTabbable = isSelected || (!value && idx === 0)
             return (
               <button
                 key={option}
                 type="button"
                 role="radio"
+                tabIndex={isTabbable ? 0 : -1}
                 aria-checked={isSelected}
                 onClick={() => onChange(prop.name, option)}
+                onKeyDown={(e) => handleSegmentedKeyDown(e, prop.name, control.options, option)}
                 className={`px-2.5 py-1.5 text-xs font-medium rounded transition-colors text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ${
                   isSelected
                     ? 'bg-surface text-text shadow-sm border border-border'

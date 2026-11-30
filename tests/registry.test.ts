@@ -5,6 +5,10 @@ import {
   getComponentsByCategory,
   getAllComponents,
   buttonEntry,
+  inputEntry,
+  checkboxEntry,
+  radioGroupEntry,
+  selectEntry,
   type ComponentRegistryEntry,
 } from '../src/registry'
 
@@ -34,11 +38,22 @@ describe('Component Registry Schema', () => {
     registerComponent(mockEntry)
     expect(getComponent('mock-button')).toEqual(mockEntry)
     expect(getComponentsByCategory('buttons')).toContainEqual(mockEntry)
-    expect(getComponentsByCategory('forms')).toHaveLength(0)
   })
 
-  it('includes pre-registered Button entry', () => {
+  it('includes pre-registered Button and Form entries', () => {
     expect(getComponent('button')).toEqual(buttonEntry)
+    expect(getComponent('input')).toEqual(inputEntry)
+    expect(getComponent('checkbox')).toEqual(checkboxEntry)
+    expect(getComponent('radio-group')).toEqual(radioGroupEntry)
+    expect(getComponent('select')).toEqual(selectEntry)
+
+    const forms = getComponentsByCategory('forms')
+    expect(forms).toHaveLength(4)
+    expect(forms).toContainEqual(inputEntry)
+    expect(forms).toContainEqual(checkboxEntry)
+    expect(forms).toContainEqual(radioGroupEntry)
+    expect(forms).toContainEqual(selectEntry)
+
     expect(getAllComponents()).toContainEqual(buttonEntry)
   })
 })
