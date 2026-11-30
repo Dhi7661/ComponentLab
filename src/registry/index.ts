@@ -8,6 +8,8 @@ import { badgeEntry } from './badge'
 import { avatarEntry } from './avatar'
 import { cardEntry } from './card'
 import { tableEntry } from './table'
+import { dialogEntry } from './dialog'
+import { confirmDialogEntry } from './confirm-dialog'
 
 export * from './schema'
 export * from './content'
@@ -20,6 +22,8 @@ export * from './badge'
 export * from './avatar'
 export * from './card'
 export * from './table'
+export * from './dialog'
+export * from './confirm-dialog'
 
 export const registry: ComponentRegistry = {
   [buttonEntry.id]: buttonEntry,
@@ -31,6 +35,8 @@ export const registry: ComponentRegistry = {
   [avatarEntry.id]: avatarEntry,
   [cardEntry.id]: cardEntry,
   [tableEntry.id]: tableEntry,
+  [dialogEntry.id]: dialogEntry,
+  [confirmDialogEntry.id]: confirmDialogEntry,
 }
 
 export function registerComponent(entry: ComponentRegistryEntry): void {
