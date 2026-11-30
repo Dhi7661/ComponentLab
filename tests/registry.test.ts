@@ -9,6 +9,10 @@ import {
   checkboxEntry,
   radioGroupEntry,
   selectEntry,
+  badgeEntry,
+  avatarEntry,
+  cardEntry,
+  tableEntry,
   type ComponentRegistryEntry,
 } from '../src/registry'
 
@@ -53,6 +57,18 @@ describe('Component Registry Schema', () => {
     expect(forms).toContainEqual(checkboxEntry)
     expect(forms).toContainEqual(radioGroupEntry)
     expect(forms).toContainEqual(selectEntry)
+
+    expect(getComponent('badge')).toEqual(badgeEntry)
+    expect(getComponent('avatar')).toEqual(avatarEntry)
+    expect(getComponent('card')).toEqual(cardEntry)
+    expect(getComponent('table')).toEqual(tableEntry)
+
+    const dataDisplay = getComponentsByCategory('data-display')
+    expect(dataDisplay).toHaveLength(4)
+    expect(dataDisplay).toContainEqual(badgeEntry)
+    expect(dataDisplay).toContainEqual(avatarEntry)
+    expect(dataDisplay).toContainEqual(cardEntry)
+    expect(dataDisplay).toContainEqual(tableEntry)
 
     expect(getAllComponents()).toContainEqual(buttonEntry)
   })
