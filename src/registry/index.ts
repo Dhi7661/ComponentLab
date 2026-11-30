@@ -4,6 +4,10 @@ import { inputEntry } from './input'
 import { checkboxEntry } from './checkbox'
 import { radioGroupEntry } from './radio-group'
 import { selectEntry } from './select'
+import { badgeEntry } from './badge'
+import { avatarEntry } from './avatar'
+import { cardEntry } from './card'
+import { tableEntry } from './table'
 
 export * from './schema'
 export * from './content'
@@ -12,6 +16,10 @@ export * from './input'
 export * from './checkbox'
 export * from './radio-group'
 export * from './select'
+export * from './badge'
+export * from './avatar'
+export * from './card'
+export * from './table'
 
 export const registry: ComponentRegistry = {
   [buttonEntry.id]: buttonEntry,
@@ -19,6 +27,10 @@ export const registry: ComponentRegistry = {
   [checkboxEntry.id]: checkboxEntry,
   [radioGroupEntry.id]: radioGroupEntry,
   [selectEntry.id]: selectEntry,
+  [badgeEntry.id]: badgeEntry,
+  [avatarEntry.id]: avatarEntry,
+  [cardEntry.id]: cardEntry,
+  [tableEntry.id]: tableEntry,
 }
 
 export function registerComponent(entry: ComponentRegistryEntry): void {

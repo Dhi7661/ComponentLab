@@ -12,6 +12,10 @@ import { Input } from '../components/forms/input'
 import { Checkbox } from '../components/forms/checkbox'
 import { RadioGroup } from '../components/forms/radio-group'
 import { Select } from '../components/forms/select'
+import { Badge, type BadgeTone } from '../components/data-display/badge'
+import { Avatar } from '../components/data-display/avatar'
+import { Card, CardHeader, CardTitle, CardDescription, CardBody, CardFooter } from '../components/data-display/card'
+import { Table } from '../components/data-display/table'
 import type { ButtonVariant, Size } from '../types'
 
 const knownComponents: Record<string, { name: string; category: string; categoryKey: string }> = {
@@ -194,6 +198,70 @@ function renderPreviewComponent(entry: ComponentRegistryEntry, values: Record<st
             { value: 'vue', label: siteContent.select.options.vue },
             { value: 'svelte', label: siteContent.select.options.svelte },
             { value: 'angular', label: siteContent.select.options.angular },
+          ]}
+        />
+      </div>
+    )
+  }
+
+  if (entry.id === 'badge') {
+    return (
+      <Badge
+        tone={(values.tone as BadgeTone) || 'primary'}
+        dot={Boolean(values.dot)}
+      >
+        {(values.children as string) || siteContent.badge.tones.primary}
+      </Badge>
+    )
+  }
+
+  if (entry.id === 'avatar') {
+    return (
+      <Avatar
+        src={typeof values.src === 'string' && values.src ? values.src : undefined}
+        alt={typeof values.alt === 'string' ? values.alt : siteContent.avatar.sampleName}
+        name={typeof values.name === 'string' ? values.name : siteContent.avatar.sampleName}
+        size={(values.size as Size) || 'md'}
+      />
+    )
+  }
+
+  if (entry.id === 'card') {
+    return (
+      <div className="w-full max-w-md">
+        <Card
+          variant={values.variant === 'interactive' ? 'interactive' : 'default'}
+          as={values.as === 'section' ? 'section' : 'article'}
+        >
+          <CardHeader>
+            <CardTitle>{siteContent.card.sampleTitle}</CardTitle>
+            <CardDescription>{siteContent.card.sampleDescription}</CardDescription>
+          </CardHeader>
+          <CardBody>{siteContent.card.sampleBody}</CardBody>
+          <CardFooter>
+            <Button variant="primary" size="sm">
+              {siteContent.card.sampleAction}
+            </Button>
+          </CardFooter>
+        </Card>
+      </div>
+    )
+  }
+
+  if (entry.id === 'table') {
+    return (
+      <div className="w-full">
+        <Table
+          emptyMessage={typeof values.emptyMessage === 'string' ? values.emptyMessage : siteContent.table.empty}
+          columns={[
+            { key: 'name', label: siteContent.table.columns.name, sortable: true },
+            { key: 'role', label: siteContent.table.columns.role, sortable: true },
+            { key: 'status', label: siteContent.table.columns.status },
+          ]}
+          data={[
+            { name: 'Ada Lovelace', role: 'Engineer', status: 'Active' },
+            { name: 'Grace Hopper', role: 'Architect', status: 'Active' },
+            { name: 'Alan Turing', role: 'Researcher', status: 'Pending' },
           ]}
         />
       </div>

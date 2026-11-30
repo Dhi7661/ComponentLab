@@ -237,4 +237,43 @@ export const siteContent = {
     },
     disabledOption: 'Disabled option',
   },
+  badge: {
+    name: 'Badge',
+    title: 'Badge Component',
+    description: 'Compact status and category indicator pill with semantic tone variants.',
+    tones: {
+      neutral: 'Neutral',
+      primary: 'Primary',
+      success: 'Success',
+      warning: 'Warning',
+      danger: 'Danger',
+      info: 'Info',
+    },
+  },
+  avatar: {
+    name: 'Avatar',
+    title: 'Avatar Component',
+    description: 'Circular user profile image with automatic initials fallback.',
+    sampleName: 'Ada Lovelace',
+  },
+  card: {
+    name: 'Card',
+    title: 'Card Component',
+    description: 'Structured surface container with optional header, body, and footer slots.',
+    sampleTitle: 'Project Overview',
+    sampleDescription: 'Track active components and accessibility checks.',
+    sampleBody: 'All design tokens and keyboard interactions are verified.',
+    sampleAction: 'View details',
+  },
+  table: {
+    name: 'Table',
+    title: 'Table Component',
+    description: 'Accessible data table with sortable columns and empty state support.',
+    empty: 'No data available.',
+    columns: {
+      name: 'Name',
+      role: 'Role',
+      status: 'Status',
+    },
+  },
 } as const
