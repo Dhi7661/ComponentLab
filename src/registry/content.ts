@@ -237,4 +237,17 @@ export const siteContent = {
     },
     disabledOption: 'Disabled option',
   },
+  badge: {
+    name: 'Badge',
+    title: 'Badge Component',
+    description: 'Compact status and category indicator pill with semantic tone variants.',
+    tones: {
+      neutral: 'Neutral',
+      primary: 'Primary',
+      success: 'Success',
+      warning: 'Warning',
+      danger: 'Danger',
+      info: 'Info',
+    },
+  },
 } as const
