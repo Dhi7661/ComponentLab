@@ -250,4 +250,10 @@ export const siteContent = {
       info: 'Info',
     },
   },
+  avatar: {
+    name: 'Avatar',
+    title: 'Avatar Component',
+    description: 'Circular user profile image with automatic initials fallback.',
+    sampleName: 'Ada Lovelace',
+  },
 } as const
