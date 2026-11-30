@@ -16,6 +16,8 @@ import { Badge, type BadgeTone } from '../components/data-display/badge'
 import { Avatar } from '../components/data-display/avatar'
 import { Card, CardHeader, CardTitle, CardDescription, CardBody, CardFooter } from '../components/data-display/card'
 import { Table } from '../components/data-display/table'
+import { Dialog } from '../components/overlays/dialog'
+import { ConfirmDialog } from '../components/overlays/confirm-dialog'
 import type { ButtonVariant, Size } from '../types'
 
 const knownComponents: Record<string, { name: string; category: string; categoryKey: string }> = {
@@ -265,6 +267,39 @@ function renderPreviewComponent(entry: ComponentRegistryEntry, values: Record<st
           ]}
         />
       </div>
+    )
+  }
+
+  if (entry.id === 'dialog') {
+    return (
+      <Dialog
+        trigger={<Button variant="primary">{siteContent.dialog.openButton}</Button>}
+        title={typeof values.title === 'string' ? values.title : siteContent.dialog.sampleTitle}
+        description={typeof values.description === 'string' && values.description ? values.description : undefined}
+        footer={
+          <Button variant="primary" size="sm">
+            {siteContent.dialog.saveAction}
+          </Button>
+        }
+      >
+        <p>{siteContent.dialog.sampleBody}</p>
+      </Dialog>
+    )
+  }
+
+  if (entry.id === 'confirm-dialog') {
+    return (
+      <ConfirmDialog
+        trigger={
+          <Button variant={values.danger ? 'destructive' : 'primary'}>
+            {siteContent.confirm.openButton}
+          </Button>
+        }
+        title={typeof values.title === 'string' ? values.title : siteContent.confirm.title}
+        message={typeof values.message === 'string' ? values.message : siteContent.confirm.message}
+        danger={Boolean(values.danger)}
+        showIcon={values.showIcon !== false}
+      />
     )
   }
 

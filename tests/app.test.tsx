@@ -55,8 +55,8 @@ describe('App Layout and Router', () => {
   })
 
   it('renders component placeholder on /components/:name for unregistered components', () => {
-    renderWithRouter('/components/dialog')
-    expect(screen.getByRole('heading', { level: 1, name: 'Dialog' })).toBeInTheDocument()
+    renderWithRouter('/components/alert')
+    expect(screen.getByRole('heading', { level: 1, name: 'Alert' })).toBeInTheDocument()
     expect(screen.getByText(siteContent.componentPage.phaseNotice)).toBeInTheDocument()
   })
 

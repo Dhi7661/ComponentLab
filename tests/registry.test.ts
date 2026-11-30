@@ -13,6 +13,8 @@ import {
   avatarEntry,
   cardEntry,
   tableEntry,
+  dialogEntry,
+  confirmDialogEntry,
   type ComponentRegistryEntry,
 } from '../src/registry'
 
@@ -69,6 +71,14 @@ describe('Component Registry Schema', () => {
     expect(dataDisplay).toContainEqual(avatarEntry)
     expect(dataDisplay).toContainEqual(cardEntry)
     expect(dataDisplay).toContainEqual(tableEntry)
+
+    expect(getComponent('dialog')).toEqual(dialogEntry)
+    expect(getComponent('confirm-dialog')).toEqual(confirmDialogEntry)
+
+    const overlays = getComponentsByCategory('overlays')
+    expect(overlays).toHaveLength(2)
+    expect(overlays).toContainEqual(dialogEntry)
+    expect(overlays).toContainEqual(confirmDialogEntry)
 
     expect(getAllComponents()).toContainEqual(buttonEntry)
   })
