@@ -252,7 +252,7 @@ export function PlaygroundControls({
   return (
     <aside
       aria-label={siteContent.playground.properties}
-      className="w-full lg:w-80 shrink-0 bg-surface border border-border rounded-lg p-4 space-y-5"
+      className="w-full md:w-80 shrink-0 bg-surface border border-border rounded-lg p-4 space-y-5"
     >
       <div className="flex items-center justify-between pb-3 border-b border-border">
         <h2 className="text-base font-semibold text-text">

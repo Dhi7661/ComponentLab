@@ -1,12 +1,6 @@
 # Contributing to ComponentLab
 
-Thanks for your interest in contributing.
-
-## Before you start
-
-1. Read CONVENTIONS.md.
-2. Check open issues to avoid duplicate work.
-3. For a new component, open an issue first so the design can be agreed on.
+Thank you for contributing to ComponentLab! Please follow these guidelines to keep the library consistent, accessible, and maintainable.
 
 ## Setup
 
@@ -15,21 +9,20 @@ npm install
 npm run dev
 ```
 
-## Making a change
+## Conventions
 
-1. Create a branch named after the change, for example `fix/input-error-announcement`.
-2. Make one change per commit, using the format in CONVENTIONS.md.
-3. Run `npm run lint`, `npm run test`, and `npm run build` before you push.
-4. Open a pull request with a short description. Add screenshots for visual changes.
+- Read [CONVENTIONS.md](./CONVENTIONS.md) before making changes.
+- Use design tokens from `src/styles/tokens.ts` and `src/styles/globals.css` — never hardcode raw hex colors.
+- Store UI copy in `src/registry/content.ts`.
+- Follow **Conventional Commits** (`feat(...)`, `fix(...)`, `test(...)`, `docs(...)`, `chore(...)`).
 
-## Pull request checklist
+## Verification
 
-- [ ] Tests added or updated
-- [ ] Keyboard use and accessibility checked
-- [ ] Works in light and dark mode
-- [ ] Registry entry updated if props changed
-- [ ] README updated if usage changed
+Before opening a pull request, ensure all checks pass:
 
-## Conduct
-
-Be respectful and constructive in issues and reviews.
+```bash
+npm run lint
+npm run test
+npm run build
+npm run build-storybook
+```
