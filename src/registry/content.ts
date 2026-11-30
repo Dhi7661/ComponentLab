@@ -297,4 +297,28 @@ export const siteContent = {
     confirm: 'Confirm',
     openButton: 'Open confirm dialog',
   },
+  alert: {
+    name: 'Alert',
+    title: 'Alert Component',
+    description: 'Inline status banner for info, success, warning, and error messages.',
+    dismiss: 'Dismiss alert',
+    sampleTitle: 'Heads up!',
+    sampleDescription: 'Your settings have been updated successfully.',
+  },
+  toast: {
+    name: 'Toast',
+    title: 'Toast Component',
+    description: 'Transient notification queue with auto-dismiss and aria-live announcements.',
+    close: 'Close notification',
+    triggerLabel: 'Show toast',
+    sampleTitle: 'Changes saved',
+    sampleDescription: 'Your profile has been updated.',
+  },
+  tooltip: {
+    name: 'Tooltip',
+    title: 'Tooltip Component',
+    description: 'Contextual floating label displayed on hover and keyboard focus.',
+    triggerLabel: 'Hover or focus me',
+    sampleContent: 'Helpful contextual hint',
+  },
 } as const
