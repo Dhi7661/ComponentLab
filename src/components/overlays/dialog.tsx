@@ -38,6 +38,7 @@ export function Dialog({
           className="fixed inset-0 z-50 bg-black/50 transition-opacity duration-150 motion-reduce:transition-none"
         />
         <RadixDialog.Content
+          aria-modal="true"
           onOpenAutoFocus={onOpenAutoFocus}
           className={cn(
             'fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-[480px] -translate-x-1/2 -translate-y-1/2',
