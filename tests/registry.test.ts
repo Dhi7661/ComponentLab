@@ -15,6 +15,9 @@ import {
   tableEntry,
   dialogEntry,
   confirmDialogEntry,
+  alertEntry,
+  toastEntry,
+  tooltipEntry,
   type ComponentRegistryEntry,
 } from '../src/registry'
 
@@ -79,6 +82,16 @@ describe('Component Registry Schema', () => {
     expect(overlays).toHaveLength(2)
     expect(overlays).toContainEqual(dialogEntry)
     expect(overlays).toContainEqual(confirmDialogEntry)
+
+    expect(getComponent('alert')).toEqual(alertEntry)
+    expect(getComponent('toast')).toEqual(toastEntry)
+    expect(getComponent('tooltip')).toEqual(tooltipEntry)
+
+    const feedback = getComponentsByCategory('feedback')
+    expect(feedback).toHaveLength(3)
+    expect(feedback).toContainEqual(alertEntry)
+    expect(feedback).toContainEqual(toastEntry)
+    expect(feedback).toContainEqual(tooltipEntry)
 
     expect(getAllComponents()).toContainEqual(buttonEntry)
   })

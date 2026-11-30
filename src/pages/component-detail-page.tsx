@@ -18,6 +18,10 @@ import { Card, CardHeader, CardTitle, CardDescription, CardBody, CardFooter } fr
 import { Table } from '../components/data-display/table'
 import { Dialog } from '../components/overlays/dialog'
 import { ConfirmDialog } from '../components/overlays/confirm-dialog'
+import { Alert, type AlertTone } from '../components/feedback/alert'
+import { ToastProvider } from '../components/feedback/toast'
+import { useToast, type ToastTone } from '../components/feedback/toast-context'
+import { Tooltip, type TooltipSide } from '../components/feedback/tooltip'
 import type { ButtonVariant, Size } from '../types'
 
 const knownComponents: Record<string, { name: string; category: string; categoryKey: string }> = {
@@ -91,6 +95,26 @@ const knownComponents: Record<string, { name: string; category: string; category
     category: siteContent.sidebar.groups.feedback,
     categoryKey: 'feedback',
   },
+}
+
+function ToastPreviewTrigger({
+  tone,
+  title,
+  description,
+}: {
+  tone: ToastTone
+  title: string
+  description?: string
+}) {
+  const { toast } = useToast()
+  return (
+    <Button
+      variant="primary"
+      onClick={() => toast({ tone, title, description })}
+    >
+      {siteContent.toast.triggerLabel}
+    </Button>
+  )
 }
 
 function renderPreviewComponent(entry: ComponentRegistryEntry, values: Record<string, unknown>) {
@@ -300,6 +324,42 @@ function renderPreviewComponent(entry: ComponentRegistryEntry, values: Record<st
         danger={Boolean(values.danger)}
         showIcon={values.showIcon !== false}
       />
+    )
+  }
+
+  if (entry.id === 'alert') {
+    return (
+      <div className="w-full max-w-md">
+        <Alert
+          tone={(values.tone as AlertTone) || 'info'}
+          title={typeof values.title === 'string' ? values.title : siteContent.alert.sampleTitle}
+          description={typeof values.description === 'string' && values.description ? values.description : undefined}
+          dismissible={Boolean(values.dismissible)}
+        />
+      </div>
+    )
+  }
+
+  if (entry.id === 'toast') {
+    return (
+      <ToastProvider>
+        <ToastPreviewTrigger
+          tone={(values.tone as ToastTone) || 'info'}
+          title={typeof values.title === 'string' ? values.title : siteContent.toast.sampleTitle}
+          description={typeof values.description === 'string' && values.description ? values.description : undefined}
+        />
+      </ToastProvider>
+    )
+  }
+
+  if (entry.id === 'tooltip') {
+    return (
+      <Tooltip
+        content={typeof values.content === 'string' ? values.content : siteContent.tooltip.sampleContent}
+        side={(values.side as TooltipSide) || 'top'}
+      >
+        <Button variant="outline">{siteContent.tooltip.triggerLabel}</Button>
+      </Tooltip>
     )
   }
 

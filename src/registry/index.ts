@@ -10,6 +10,9 @@ import { cardEntry } from './card'
 import { tableEntry } from './table'
 import { dialogEntry } from './dialog'
 import { confirmDialogEntry } from './confirm-dialog'
+import { alertEntry } from './alert'
+import { toastEntry } from './toast'
+import { tooltipEntry } from './tooltip'
 
 export * from './schema'
 export * from './content'
@@ -24,6 +27,9 @@ export * from './card'
 export * from './table'
 export * from './dialog'
 export * from './confirm-dialog'
+export * from './alert'
+export * from './toast'
+export * from './tooltip'
 
 export const registry: ComponentRegistry = {
   [buttonEntry.id]: buttonEntry,
@@ -37,6 +43,9 @@ export const registry: ComponentRegistry = {
   [tableEntry.id]: tableEntry,
   [dialogEntry.id]: dialogEntry,
   [confirmDialogEntry.id]: confirmDialogEntry,
+  [alertEntry.id]: alertEntry,
+  [toastEntry.id]: toastEntry,
+  [tooltipEntry.id]: tooltipEntry,
 }
 
 export function registerComponent(entry: ComponentRegistryEntry): void {
